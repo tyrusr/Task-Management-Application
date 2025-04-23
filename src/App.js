@@ -1,6 +1,9 @@
 import logo from './logo.svg';
 import './App.css';
 
+fetch(`${process.env.REACT_APP_API_URL}/items`);
+
+
 function App() {
   return (
     <div className="App">
