@@ -1,26 +1,21 @@
 import React from "react";
 
 
+
+
 function Layout({ children }){
     return(
         <div>
             <header className="title">
                 <p>Todo-List</p>
             </header>
-            <nav>
-                <div>
-                    <p>sample1</p>
-                </div>
-                <div>
-                    <p>sample2</p>
-                </div>
-                <div>
-                    <p>sample3</p>
-                </div>
-                <div>
-                    {children}
-                </div>
-            </nav>
+            <section className="add-item">
+                <form>
+                    <label htmlFor="myTextArea">Add item?</label><br />
+                    <input id="input-todo-field" name="item" placeholder="type here"/><br />
+                    <input style={{ margin: "5px" }} type="submit" value="submit"></input>
+                </form>
+            </section>
         </div>
     );
 }
