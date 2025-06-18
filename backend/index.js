@@ -33,10 +33,14 @@ app.get('/', (req, res) => {
   res.send('Server is running');
 });
 
-app.post('/api/data', (req,res) => {
+app.post('/api/data', (req, res) => {
     res.json(testList);
 });
 
+app.post('/api/updateList', (req, res) => {
+    console.log('yes it submit');
+    res.json(req.body.task);
+});
 //make a app.post to submit new item
 
 //make app post to move item from todo to done
