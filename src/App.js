@@ -20,6 +20,7 @@ function getCookie(name) {
 
 
 function App() {
+  const csrfToken = getCookie('XSRF-TOKEN')
   const [data, setData] = useState([]);
   const [refresh, setRefresh] = useState(false);
 
@@ -47,10 +48,10 @@ function App() {
     .catch((error) => {
       console.error('Error: ', error);
     });
-  }, []/*, [refresh]*/);
+  }, [refresh]);
   
   return (
-    <Layout>
+    <Layout csrfToken={csrfToken}>
       <p>{data}</p>
       <p>testing</p>
       <Sample></Sample>

@@ -1,20 +1,15 @@
 import React from "react";
+import UpdateForm from "./UpdateList.js";
 
 
-
-
-function Layout({ children }){
+function Layout({ csrfToken }){
     return(
         <div>
             <header className="title">
                 <p>Todo-List</p>
             </header>
             <section className="add-item">
-                <form>
-                    <label htmlFor="myTextArea">Add item?</label><br />
-                    <input id="input-todo-field" name="item" placeholder="type here"/><br />
-                    <input style={{ margin: "5px" }} type="submit" value="submit"></input>
-                </form>
+                <UpdateForm csrfToken={csrfToken} />
             </section>
         </div>
     );
