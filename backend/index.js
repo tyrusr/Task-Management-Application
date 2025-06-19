@@ -25,6 +25,8 @@ mongoose.connect(mongoDB, {
 app.use(cors());
 app.use(express.json());
 
+const todoItem = require('./models/todoItem');
+
 let testList = [1,2,3,4];
 const myObject = {"apple": 1};
 
@@ -34,7 +36,23 @@ app.get('/', (req, res) => {
 });
 
 app.post('/api/data', (req, res) => {
-    res.json(testList);
+    async function getAllItems() {
+        try{
+            const allItems = await todoItem.find({});
+            console.log('All items:', allItems);
+            if (allItems.lenght === 0) {
+                res.json([]);
+            } else {
+                res.json(allItems);
+            }
+        } catch (err) {
+            console.error('Error fetching items:', err);
+            throw err;
+        }
+    }
+    getAllItems();
+    
+    //res.json(testList);
 });
 
 app.post('/api/updateList', (req, res) => {
