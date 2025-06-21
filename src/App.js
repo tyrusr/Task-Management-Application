@@ -49,7 +49,7 @@ function App() {
   
   return (
     <Layout csrfToken={csrfToken}>
-      <p>{data}</p>
+      <p>{items}</p>
       <p>testing</p>
       <Sample></Sample>
     </Layout>
