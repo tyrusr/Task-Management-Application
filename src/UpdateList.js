@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { /*useEffect,*/ useState } from "react";
 //import React, {useState} from "react";
 
 export default function UpdateForm({ csrfToken }) {
@@ -16,7 +16,6 @@ export default function UpdateForm({ csrfToken }) {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-
         try{
             const res = await fetch('http://localhost:5000/api/updateList', {
                 method: 'POST',

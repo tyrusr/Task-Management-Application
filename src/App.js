@@ -1,8 +1,14 @@
 import React, { useEffect, useState} from 'react';
 import './App.css';
 import Layout, { Sample } from './Layout';
+import TodoList from './TodoList';
 
 //fetch(`${process.env.REACT_APP_API_URL}/items`);
+
+//rename all the files to make them pascal case not camel case and the component names as well
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 function getCookie(name) {
   let cookieValue = null;
   if (document.cookie && document.cookie !== '') {
@@ -21,17 +27,8 @@ function getCookie(name) {
 
 function App() {
   const csrfToken = getCookie('XSRF-TOKEN')
-  const [data, setData] = useState([]);
+  const [items, setData] = useState([]);
   const [refresh, setRefresh] = useState(false);
-
-  /*
-  useEffect(() => {
-    fetch('8/api/data')
-      .then(response => response.json())
-      .then(data => setData(data))
-      .catch(error => console.error('Error fetching data:', error));
-  }, []);
-  */
  
   useEffect(() => {
     fetch("http://localhost:5000/api/data", {
@@ -43,7 +40,7 @@ function App() {
     .then((response) => response.json())
     .then((data) => {
       setData(data)
-      console.log(data)
+      console.log(items)
     })
     .catch((error) => {
       console.error('Error: ', error);
