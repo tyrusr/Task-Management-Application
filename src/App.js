@@ -1,7 +1,7 @@
 import React, { useEffect, useState} from 'react';
 import './App.css';
 import Layout, { Sample } from './Layout';
-import TodoList from './TodoList';
+//import TodoList from './TodoList';
 
 //fetch(`${process.env.REACT_APP_API_URL}/items`);
 
@@ -48,7 +48,7 @@ function App() {
   }, [refresh]);
   
   return (
-    <Layout csrfToken={csrfToken}>
+    <Layout csrfToken={csrfToken} items={items}>
       <p>{items}</p>
       <p>testing</p>
       <Sample></Sample>
