@@ -3,7 +3,7 @@ import UpdateForm from "./UpdateList.js";
 import TodoList from "./TodoList.js";
 import Done from "./Done.js";
 
-function Layout({ csrfToken, items }){
+function Layout({ csrfToken, items, onTaskDone, setRefresh}){
     return(
         <div>
             <div>
@@ -11,12 +11,12 @@ function Layout({ csrfToken, items }){
                     <p>Todo-List</p>
                 </header>
                 <section className="add-item">
-                    <UpdateForm csrfToken={csrfToken} />
+                    <UpdateForm csrfToken={csrfToken} setRefresh={setRefresh} />
                 </section>
             </div>
             <div className="Lists">
-                <TodoList items={items} />
-                <done items={items} />
+                <TodoList items={items} onTaskDone={onTaskDone} />
+                <Done items={items} />
             </div>
         </div>
     );

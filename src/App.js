@@ -35,6 +35,7 @@ function App() {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        'X-CSRF-Token': csrfToken,
       },
     })
     .then((response) => response.json())
@@ -46,9 +47,27 @@ function App() {
       console.error('Error: ', error);
     });
   }, [refresh]);
+
+  const handleTaskDone = async (_id) => {
+    try {
+      await fetch('http://localhost:5000/api/movetodone', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': csrfToken,
+        },
+        body: JSON.stringify({_id})
+      });
+
+      setRefresh(prev => !prev);
+    } catch (err) {
+      console.log('Error changin task to done:', err);
+    }
+  };
+  
   
   return (
-    <Layout csrfToken={csrfToken} items={items}>
+    <Layout csrfToken={getCookie('XSRF-TOKEN')} items={items} onTaskDone={handleTaskDone} setRefresh={setRefresh}>
       <p>{items}</p>
       <p>testing</p>
       <Sample></Sample>

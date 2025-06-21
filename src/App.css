@@ -66,12 +66,17 @@
   width: 80%;
 }
 
-#todo-container {
-
-}
-
-.Lists {
-  margin-top: 5px;
+#todo-container, #done-container {
   border: solid black 5px;
   border-radius: 20px;
+  width: 100%;
+  text-align: center;
+}
+
+
+
+.Lists {
+  display: flex;
+  margin-top: 5px;
+  justify-content: space-evenly;
 }

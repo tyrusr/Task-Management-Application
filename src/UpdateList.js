@@ -1,7 +1,7 @@
 import React, { /*useEffect,*/ useState } from "react";
 //import React, {useState} from "react";
 
-export default function UpdateForm({ csrfToken }) {
+export default function UpdateForm({ csrfToken, setRefresh }) {
     const [formData, setFormData] = useState({
         task: '',
     });
@@ -27,7 +27,9 @@ export default function UpdateForm({ csrfToken }) {
             });
             const data = await res.json();
             console.log('Success:', data);
+
             setFormData({ task: '' });
+            setRefresh(prev => !prev);
         } catch (err) {
             console.error('Error adding new task',err);
         }

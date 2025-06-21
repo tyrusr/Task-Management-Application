@@ -71,7 +71,15 @@ app.post('/api/updateList', async (req, res) => {
 });
 
 app.post('/api/movetodone', async (req, res) => {
-    
+    const { _id } = req.body;
+    console.log(_id);
+    try {
+        await todoItem.findByIdAndUpdate(_id, {done: true});
+        res.json({ success: true });
+    } catch (err) {
+        console.log('Error changing task to done:', err);
+        res.status(500).json({ message: 'Failed to change task from todo to done'})
+    }
 })
 
 //make app post to move item from todo to done
