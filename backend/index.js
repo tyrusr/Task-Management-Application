@@ -82,6 +82,18 @@ app.post('/api/movetodone', async (req, res) => {
     }
 })
 
+app.post('/api/deletetask', async (req, res) => {
+    const { _id } = req.body;
+    console.log('delete task ran')
+    try {
+        await todoItem.findByIdAndDelete(_id);
+        res.json({ success: true });
+    } catch (err) {
+        console.log('Error deleting task:', err);
+        res.status(500).json({ message: 'Failed to delete item'})
+    }
+})
+
 //make app post to move item from todo to done
 
 //make some sample items to confirm the back end is working properly before allowing the user to add items

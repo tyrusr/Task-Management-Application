@@ -1,29 +1,7 @@
 import React, { useEffect, useState} from 'react';
 import './App.css';
-import Layout, { Sample } from './Layout';
-//import TodoList from './TodoList';
-
-//fetch(`${process.env.REACT_APP_API_URL}/items`);
-
-//rename all the files to make them pascal case not camel case and the component names as well
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-function getCookie(name) {
-  let cookieValue = null;
-  if (document.cookie && document.cookie !== '') {
-    const cookies = document.cookie.split(';');
-    for (let cookie of cookies) {
-      cookie = cookie.trim();
-      if (cookie.startsWith(name + '=')) {
-        cookieValue = decodeURIComponent(cookie.slice(name.length + 1));
-        break;
-      }
-    }
-  }
-  return cookieValue;
-}
-
+import Layout from './components/Layout';
+import { getCookie } from './utils/cookies';
 
 function App() {
   const csrfToken = getCookie('XSRF-TOKEN')
@@ -41,12 +19,11 @@ function App() {
     .then((response) => response.json())
     .then((data) => {
       setData(data)
-      console.log(items)
     })
     .catch((error) => {
       console.error('Error: ', error);
     });
-  }, [refresh]);
+  }, [refresh, csrfToken]);
 
   const handleTaskDone = async (_id) => {
     try {
@@ -64,13 +41,27 @@ function App() {
       console.log('Error changin task to done:', err);
     }
   };
+
+  const handleDeleteTask = async (_id) => {
+    try {
+      await fetch('http://localhost:5000/api/deletetask', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': csrfToken,
+        },
+        body: JSON.stringify({_id})
+      });
+
+      setRefresh(prev => !prev);
+    } catch (err) {
+      console.log('Error deleting done task:', err);
+    }
+  }
   
   
   return (
-    <Layout csrfToken={getCookie('XSRF-TOKEN')} items={items} onTaskDone={handleTaskDone} setRefresh={setRefresh}>
-      <p>{items}</p>
-      <p>testing</p>
-      <Sample></Sample>
+    <Layout csrfToken={getCookie('XSRF-TOKEN')} items={items} onTaskDone={handleTaskDone} onDelete={handleDeleteTask} setRefresh={setRefresh}>
     </Layout>
   );
 }

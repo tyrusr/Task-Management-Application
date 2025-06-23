@@ -73,7 +73,11 @@
   text-align: center;
 }
 
-
+#list-todo, #list-done {
+  display: flex;
+  flex-direction: row;
+  padding: 10px;
+}
 
 .Lists {
   display: flex;

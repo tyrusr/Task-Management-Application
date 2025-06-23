@@ -1,9 +1,0 @@
-src/
-├── components/
-│   ├── Header.js         ← Site title, maybe username later
-│   ├── UpdateForm.js     ← Your input form
-│   ├── TodoList.js       ← Unfinished tasks
-│   ├── CompletedList.js  ← Finished tasks (if needed)
-├── Layout.js             ← Pure layout (like base.html)
-├── Dashboard.js          ← Page logic & UI
-├── App.js                ← Root shell, passes global state

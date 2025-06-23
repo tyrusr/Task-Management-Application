@@ -1,7 +1,9 @@
-import React, { /*useEffect,*/ useState } from "react";
-//import React, {useState} from "react";
+import { useState } from "react";
+import DOMpurify from 'dompurify';
 
 export default function UpdateForm({ csrfToken, setRefresh }) {
+
+    // creates a state for the task
     const [formData, setFormData] = useState({
         task: '',
     });
@@ -16,6 +18,16 @@ export default function UpdateForm({ csrfToken, setRefresh }) {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
+
+        // Sanatizes user input
+        const cleanTask = DOMpurify.sanitize(formData.task.trim());
+
+        // Handles an invalid task
+        if (!cleanTask) {
+            alert("Invalid input!");
+            return;
+        }
+
         try{
             const res = await fetch('http://localhost:5000/api/updateList', {
                 method: 'POST',
@@ -23,7 +35,7 @@ export default function UpdateForm({ csrfToken, setRefresh }) {
                     'Content-Type': 'application/json',
                     'X-CSRF-Token': csrfToken
                 },
-                body: JSON.stringify(formData)
+                body: JSON.stringify({ task: cleanTask })
             });
             const data = await res.json();
             console.log('Success:', data);
@@ -44,6 +56,7 @@ export default function UpdateForm({ csrfToken, setRefresh }) {
             placeholder="type here"
             value={formData.task}
             onChange={handleChange}
+            maxLength={50}
             /><br />
             <input style={{ margin: "5px" }} type="submit" value="submit"></input>
         </form>

@@ -1,9 +1,8 @@
-import React from "react";
 import UpdateForm from "./UpdateList.js";
 import TodoList from "./TodoList.js";
 import Done from "./Done.js";
 
-function Layout({ csrfToken, items, onTaskDone, setRefresh}){
+export default function Layout({ csrfToken, items, onTaskDone, setRefresh, onDelete}){
     return(
         <div>
             <div>
@@ -16,19 +15,8 @@ function Layout({ csrfToken, items, onTaskDone, setRefresh}){
             </div>
             <div className="Lists">
                 <TodoList items={items} onTaskDone={onTaskDone} />
-                <Done items={items} />
+                <Done items={items} onDelete={onDelete}/>
             </div>
         </div>
     );
 }
-
-function Sample(){
-    return(
-        <div>
-            <div>sample testing for purposes</div>
-        </div>
-    );
-}
-
-export default Layout;
-export { Sample };
