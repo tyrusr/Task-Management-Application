@@ -1,14 +1,14 @@
-//get and post stuff go here
 const express = require('express');
+const validateTask = require('../utils/validateTask')
 const { getData, updateList, moveItem, deleteItem} = require('../controllers/todoControllers');
 const router = express.Router();
 
-router.post('/api/data', getData);
+router.post('/data', getData);
 
-router.post('/api/updateList', updateList);
+router.post('/updateList', validateTask, updateList);
 
-router.post('/api/movetodone', moveItem);
+router.post('/movetodone', moveItem);
 
-router.post('/api/deletetask', deleteItem);
+router.post('/deletetask', deleteItem);
 
 module.exports = router;

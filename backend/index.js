@@ -16,7 +16,7 @@ app.get('/', (req, res) => {
   res.send('Server is running');
 });
 
-app.use(todoRoutes);
+app.use('/api', todoRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
