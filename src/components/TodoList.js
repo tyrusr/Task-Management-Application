@@ -8,7 +8,7 @@ export default function TodoList({ items, onTaskDone }) {
         <div id="todo-container">
             <h1>Todo</h1>
             {todoItem.map((item, index) => (
-                <ul>
+                <ul key={item._id}>
                     <label id="list-todo">
                         <input 
                             style={{margin: '10px'}}
@@ -19,7 +19,7 @@ export default function TodoList({ items, onTaskDone }) {
                                 onTaskDone(item._id)
                             }} 
                         />
-                        <h1 style={{margin: '10px'}} key={item._id}> {item.task}</h1>
+                        <h1 style={{margin: '10px'}}> {item.task}</h1>
                     </label>
                 </ul>
             ))}
