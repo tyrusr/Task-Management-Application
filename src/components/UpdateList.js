@@ -33,8 +33,9 @@ export default function UpdateForm({ csrfToken, setRefresh }) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-Token': csrfToken
+                    'CSRF-Token': csrfToken
                 },
+                credentials: 'include',
                 body: JSON.stringify({ task: cleanTask })
             });
             const data = await res.json();

@@ -1,14 +1,19 @@
 const express = require('express');
 const validateTask = require('../utils/validateTask')
-const { getData, updateList, moveItem, deleteItem} = require('../controllers/todoControllers');
+const { getData, updateList, moveItem, deleteItem } = require('../controllers/todoControllers');
 const router = express.Router();
+const csrf = require('csurf');
 
-router.post('/data', getData);
+const csrfProtection = csrf({ cookie: true });
 
-router.post('/updateList', validateTask, updateList);
 
-router.post('/movetodone', moveItem);
+router.post('/data', csrfProtection, getData);
 
-router.post('/deletetask', deleteItem);
+router.post('/updateList', csrfProtection, validateTask, updateList);
+
+router.post('/movetodone', csrfProtection, moveItem);
+
+router.post('/deletetask', csrfProtection, deleteItem);
+
 
 module.exports = router;

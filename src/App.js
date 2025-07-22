@@ -4,17 +4,46 @@ import Layout from './components/Layout';
 import { getCookie } from './utils/cookies';
 
 function App() {
-  const csrfToken = getCookie('XSRF-TOKEN')
+  //const csrfToken = getCookie('XSRF-TOKEN');
+  const [csrfToken, setCsrfToken] = useState('');
   const [items, setData] = useState([]);
   const [refresh, setRefresh] = useState(false);
+
+  useEffect(() => {
+    const fetchCsrfToken = async () => {
+      try {
+        fetch("http://localhost:5000/api/getCsrfToken", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: 'include'
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            setCsrfToken(data.csrfToken)
+          })
+          .catch((err) => {
+            console.log("Error: ", err);
+          });
+      } catch(err) {
+        console.log("Error: ", err);
+      }
+    };
+
+    fetchCsrfToken();
+  }, []);
  
   useEffect(() => {
+    if (!csrfToken) return;
+
     fetch("http://localhost:5000/api/data", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        'X-CSRF-Token': csrfToken,
+        'CSRF-Token': csrfToken,
       },
+      credentials: 'include'
     })
     .then((response) => response.json())
     .then((data) => {
@@ -31,8 +60,9 @@ function App() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-CSRF-Token': csrfToken,
+          'CSRF-Token': csrfToken,
         },
+        credentials: 'include',
         body: JSON.stringify({_id})
       });
 
@@ -48,8 +78,9 @@ function App() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-CSRF-Token': csrfToken,
+          'CSRF-Token': csrfToken,
         },
+        credentials: 'include',
         body: JSON.stringify({_id})
       });
 
@@ -61,7 +92,7 @@ function App() {
   
   
   return (
-    <Layout csrfToken={getCookie('XSRF-TOKEN')} items={items} onTaskDone={handleTaskDone} onDelete={handleDeleteTask} setRefresh={setRefresh}>
+    <Layout csrfToken={csrfToken} items={items} onTaskDone={handleTaskDone} onDelete={handleDeleteTask} setRefresh={setRefresh}>
     </Layout>
   );
 }
