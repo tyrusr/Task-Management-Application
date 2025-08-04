@@ -19,6 +19,7 @@ app.use(express.json());
 app.use(cookieParser());
 const csrfProtection = csurf({ cookie: true });
 
+//sends cookie in json, that is bad, just use cred true in the fetch request
 app.get('/api/getCsrfToken', csrfProtection, (req, res) => {
   res.json({ csrfToken: req.csrfToken() });
 });

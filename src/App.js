@@ -9,6 +9,7 @@ function App() {
   const [items, setData] = useState([]);
   const [refresh, setRefresh] = useState(false);
 
+  //needs update, currently recieves the csrf token as json and then sets in state, should be in cookie not in state or local storage
   useEffect(() => {
     const fetchCsrfToken = async () => {
       try {
