@@ -4,7 +4,7 @@ This is a React-based ToDo application with a Node.js/Express backend. It allows
 
 ## Video Demo
 
-https://youtu.be/N7G8KK32bTg
+[Watch the Demo](https://youtu.be/N7G8KK32bTg)
 
 ##Features
 
