@@ -1,4 +1,4 @@
-# React ToDo Site
+# Task Management Application
 
 This is a React-based ToDo application with a Node.js/Express backend. It allows users to add tasks, mark them done, and delete completed tasks. The app uses CSRF tokens for secure API communication and sanitizes input to prevent XSS attacks. The backend stores data in MongoDB.
 
