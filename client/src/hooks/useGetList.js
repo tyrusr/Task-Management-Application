@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import getList from '../services/apiServices'
 
 //hook function
-export async function useGetList(){
+export function useGetList(){
     const [data, setData] = useState([]);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
