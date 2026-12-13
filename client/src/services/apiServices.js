@@ -21,3 +21,27 @@ export async function getList() {
         //handle error
     }
 }
+
+export async function finishTask(_id) {
+    try {
+        const res = await fetch('http://localhost:5000/api/movetodone', {
+            method:'POST',
+            headers: {
+                "Content-Type": "application/json",
+                //add csrf token later
+            },
+            credentials: 'include',
+            body: JSON.stringify({_id})
+        });
+
+        if (!res.ok) {
+            throw new Error("Something went wrong");
+        }
+
+        const response = await res.json();
+        return response;
+    } catch(err) {
+        //handle error
+    }
+    
+}

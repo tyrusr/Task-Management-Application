@@ -8,7 +8,7 @@ export function useGetList(){
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
 
-    useEffect(() => {
+    function getList() {
         setLoading(true);
         setError(null);
 
@@ -20,8 +20,7 @@ export function useGetList(){
         } finally {
             setLoading(false);
         }
+    };
 
-    }, [])
-
-    return {data, error, loading};
+    return {data, error, loading, getList};
 }
