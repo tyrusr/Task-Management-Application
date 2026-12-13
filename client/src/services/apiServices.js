@@ -15,7 +15,7 @@ export async function getList() {
             throw new Error ("Something went wrong");
         };
 
-        const response = res.json();
+        const response = await res.json();
         return response;
     } catch(err) {
         //handle error
