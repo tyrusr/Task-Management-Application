@@ -1,12 +1,17 @@
+import { useEffect } from "react";
 import { useGetList } from "../hooks/useGetList";
 
 export default function TodoList() {
-    const {data, error, loading} = useGetList();
+    const {data, error, loading, getList} = useGetList();
 
+    useEffect(() => {
+        getList();
+    }, []);
+    
     const todoItem = data.filter(item => !item.done);
 
-    async function onTaskDone() {
-
+    async function onTaskDone(_id) {
+        await getList(_id);
     }
 
     return(
@@ -33,6 +38,7 @@ export default function TodoList() {
     );
 }
 
+/*
   const handleTaskDone = async (_id) => {
     try {
       await fetch('http://localhost:5000/api/movetodone', {
@@ -77,3 +83,4 @@ export default function TodoList({ items, onTaskDone }) {
         </div>
     );
 }
+    */
