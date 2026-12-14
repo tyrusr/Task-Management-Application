@@ -55,25 +55,6 @@ function App() {
     });
   }, [refresh, csrfToken]);
 
-
-
-  const handleDeleteTask = async (_id) => {
-    try {
-      await fetch('http://localhost:5000/api/deletetask', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'CSRF-Token': csrfToken,
-        },
-        credentials: 'include',
-        body: JSON.stringify({_id})
-      });
-
-      setRefresh(prev => !prev);
-    } catch (err) {
-      console.log('Error deleting done task:', err);
-    }
-  }
   
   
   return (
