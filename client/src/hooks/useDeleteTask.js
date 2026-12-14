@@ -9,7 +9,8 @@ export function useDeleteTask(){
         setLoading(true);
         setError(null);
         try {
-            deleteTaskRequest()
+            await deleteTaskRequest(_id)
+            return true;
         } catch(err) {
             //handle error
         } finally {
