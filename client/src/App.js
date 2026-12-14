@@ -34,27 +34,6 @@ function App() {
 
     fetchCsrfToken();
   }, []);
- 
-  useEffect(() => {
-    if (!csrfToken) return;
-
-    fetch("http://localhost:5000/api/data", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        'CSRF-Token': csrfToken,
-      },
-      credentials: 'include'
-    })
-    .then((response) => response.json())
-    .then((data) => {
-      setData(data)
-    })
-    .catch((error) => {
-      console.error('Error: ', error);
-    });
-  }, [refresh, csrfToken]);
-
   
   
   return (
