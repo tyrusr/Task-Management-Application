@@ -1,16 +1,9 @@
-//import headers
-import { useEffect } from "react";
 import { useGetList } from "../hooks/useGetList";
 import { useDeleteTask } from "../hooks/useDeleteTask";
-//import delete task hook
 
-export default function Done() {
-    const {data, error, loading, getList} = useGetList();
+export default function Done({data, getList}) {
+    const { error, loading } = useGetList();
     const {error: delError, loading: delLoading, deleteTask} = useDeleteTask();
-
-    useEffect(() => {
-        getList()
-    }, [])
 
     async function onDelete(_id) {
         await deleteTask(_id);
