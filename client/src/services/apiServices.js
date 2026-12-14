@@ -69,7 +69,7 @@ export async function deleteTaskRequest(_id) {
     }
 }
 
-export async function updateListRequest(params) {
+export async function updateListRequest(task) {
     try {
         const res = await fetch('http://localhost:5000/api/updateList', {
             method: 'POST',
@@ -79,7 +79,7 @@ export async function updateListRequest(params) {
             },
             credentials:'include',
 
-            body: JSON.stringify(params),
+            body: JSON.stringify({task}),
         });
 
         if (!res.ok) {
