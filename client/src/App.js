@@ -1,15 +1,16 @@
-import React, { useEffect, useState} from 'react';
+//import React, { useEffect, useState} from 'react';
 import './App.css';
-import Layout from './components/Layout';
-import { getCookie } from './utils/cookies';
+//import Layout from './components/Layout';
+//import { getCookie } from './utils/cookies';
 
 function App() {
   //const csrfToken = getCookie('XSRF-TOKEN');
-  const [csrfToken, setCsrfToken] = useState('');
-  const [items, setData] = useState([]);
-  const [refresh, setRefresh] = useState(false);
+  //const [csrfToken, setCsrfToken] = useState('');
+  //const [items, setData] = useState([]);
+  //const [refresh, setRefresh] = useState(false);
 
   //needs update, currently recieves the csrf token as json and then sets in state, should be in cookie not in state or local storage
+  /*
   useEffect(() => {
     const fetchCsrfToken = async () => {
       try {
@@ -39,6 +40,10 @@ function App() {
   return (
     <Layout csrfToken={csrfToken} items={items} onTaskDone={handleTaskDone} onDelete={handleDeleteTask} setRefresh={setRefresh}>
     </Layout>
+  );
+  */
+  return (
+    <h1>WIP</h1>
   );
 }
 
