@@ -1,6 +1,6 @@
 //import headers
 
-export async function getList() {
+export async function getListRequest() {
     try {
         const res = await fetch('http://localhost:5000/api/data', {
             method:"GET",
