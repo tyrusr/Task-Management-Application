@@ -8,7 +8,7 @@ export function useGetList(_id){
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
 
-    function getList() {
+    async function getList() {
         setLoading(true);
         setError(null);
 
