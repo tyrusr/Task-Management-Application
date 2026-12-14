@@ -55,7 +55,7 @@ export async function deleteTaskRequest(_id) {
                 //csrf token
             },
             credentials:'include',
-            body: JSON.stringify({_id})
+            body: JSON.stringify({_id}),
         });
 
         if (!res.ok) {
@@ -68,3 +68,28 @@ export async function deleteTaskRequest(_id) {
         //handle error
     }
 }
+
+export async function updateListRequest(params) {
+    try {
+        const res = await fetch('http://localhost:5000/api/updateList', {
+            method: 'POST',
+            headers:{
+                'Content-Type': 'application/json',
+                //csrf token
+            },
+            credentials:'include',
+
+            body: JSON.stringify(params),
+        });
+
+        if (!res.ok) {
+            throw new Error("Something went wrong");
+        }
+
+        const response = await res.json();
+        return response;
+    } catch(err) {
+        //handle error
+    }
+}
+
