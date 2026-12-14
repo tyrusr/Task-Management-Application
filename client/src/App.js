@@ -1,5 +1,6 @@
 //import React, { useEffect, useState} from 'react';
 import './App.css';
+import Layout from './components/Layout';
 //import Layout from './components/Layout';
 //import { getCookie } from './utils/cookies';
 
@@ -43,7 +44,7 @@ function App() {
   );
   */
   return (
-    <h1>WIP</h1>
+    <Layout/>
   );
 }
 
