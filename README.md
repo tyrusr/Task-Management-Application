@@ -9,7 +9,7 @@ This is a React-based ToDo application with a Node.js/Express backend. It allows
 ##Features
 
 - Fetch and use CSRF tokens securely
-- Add new tasks with input sanitization (DOMpurify)
+- Add new tasks
 - View active tasks with checkboxes to mark done
 - View completed tasks and delete them
 - Real-time UI updates reflecting backend data
@@ -17,6 +17,6 @@ This is a React-based ToDo application with a Node.js/Express backend. It allows
 
 ## Tech Stack
 
-- Frontend: React, JavaScript, CSS, DOMpurify
+- Frontend: React, JavaScript, CSS
 - Backend: Node.js, Express
 - Database: MongoDB (Mongoose)
