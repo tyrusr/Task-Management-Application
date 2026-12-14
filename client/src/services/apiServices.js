@@ -45,3 +45,26 @@ export async function finishTask(_id) {
     }
     
 }
+
+export async function deleteTaskRequest(_id) {
+    try {
+        const res = await fetch('http://localhost:5000/api/deletetask', {
+            method:"DELETE",
+            headers:{
+                "Content-Type":"application/json",
+                //csrf token
+            },
+            credentials:'include',
+            body: JSON.stringify(_id)
+        });
+
+        if (!res.ok) {
+            throw new Error("Something went wrong");
+        }
+
+        const response = await res.json();
+        return response;
+    } catch(err) {
+        //handle error
+    }
+}
