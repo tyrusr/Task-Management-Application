@@ -1,12 +1,7 @@
-import { useEffect } from "react";
 import { useGetList } from "../hooks/useGetList";
 
-export default function TodoList() {
-    const {data, error, loading, getList} = useGetList();
-
-    useEffect(() => {
-        getList();
-    }, []);
+export default function TodoList({data, getList}) {
+    const { error, loading } = useGetList();
     
     const todoItem = data.filter(item => !item.done);
 
