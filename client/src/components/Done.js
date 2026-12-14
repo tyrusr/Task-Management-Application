@@ -12,12 +12,14 @@ export default function Done() {
 
     async function onDelete(_id) {
         //call delete task hook when made
+        await getList();
     }
 
     const doneItem = data.filter(item => item.done);
 
     return(
         <div id="done-container">
+            {/* add error messsage here*/}
             <h1>Done</h1>
             {doneItem.map((item, index) => (
                 <ul key={item._id}>
