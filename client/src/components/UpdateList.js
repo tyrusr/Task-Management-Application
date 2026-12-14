@@ -1,4 +1,3 @@
-//import { useState } from "react";
 import { useUpdateList } from "../hooks/useUpdateList";
 
 export default function UpdateForm({getList}){
@@ -15,8 +14,8 @@ export default function UpdateForm({getList}){
             alert("Invalid input!");
             return;
         }
-
-        const update = await updateList({task: cleanTask});
+       const update = await updateList({task: cleanTask});
+ 
         if (update) {
             form.reset();
             await getList()
