@@ -55,7 +55,7 @@ export async function deleteTaskRequest(_id) {
                 //csrf token
             },
             credentials:'include',
-            body: JSON.stringify(_id)
+            body: JSON.stringify({_id})
         });
 
         if (!res.ok) {
