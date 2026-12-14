@@ -1,7 +1,5 @@
 //import { useState } from "react";
 import { useUpdateList } from "../hooks/useUpdateList";
-import { useGetList } from "../hooks/useGetList";
-
 
 export default function UpdateForm({getList}){
     const { updateList } = useUpdateList();
