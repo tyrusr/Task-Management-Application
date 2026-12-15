@@ -6,7 +6,8 @@ export default function TodoList({data, getList}) {
     const todoItem = data.filter(item => !item.done);
 
     async function onTaskDone(_id) {
-        await getList(_id);
+        //call the hook function to handle changing task from doing to done
+        await getList();
     }
 
     return(
