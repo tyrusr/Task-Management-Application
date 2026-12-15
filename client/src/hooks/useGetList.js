@@ -1,19 +1,20 @@
 //headers
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import getListRequest from '../services/apiServices'
 
 //hook function
-export function useGetList(_id){
+export function useGetList(){
     const [data, setData] = useState([]);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
+
 
     async function getList() {
         setLoading(true);
         setError(null);
 
         try {
-            const res = await getListRequest(_id);
+            const res = await getListRequest();
             setData(res);
         } catch(err) {
             //handle error
