@@ -8,8 +8,11 @@ export function useUpdateList() {
 
     async function updateList({task}) {
         setLoading(true);
+        setError(null);
         try {
-            await updateListRequest(task)
+            await updateListRequest(task);
+            //maybe make status code later
+            return true;
         } catch(err) {
             //handle error
         } finally {

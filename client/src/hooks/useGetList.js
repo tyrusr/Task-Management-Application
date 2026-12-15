@@ -13,7 +13,7 @@ export function useGetList(_id){
         setError(null);
 
         try {
-            const res = getListRequest(_id);
+            const res = await getListRequest(_id);
             setData(res);
         } catch(err) {
             //handle error
