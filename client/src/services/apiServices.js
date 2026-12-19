@@ -22,7 +22,7 @@ export async function getListRequest() {
     }
 }
 
-export async function finishTask(_id) {
+export async function finishTaskRequest(_id) {
     try {
         const res = await fetch('http://localhost:5000/api/movetodone', {
             method:'POST',

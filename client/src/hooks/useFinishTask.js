@@ -1,26 +1,21 @@
 //import headers
 import { useState } from "react"
+import { finishTask } from "../services/apiServices";
 export function useFinishTask() {
-    //states
-}
+    const [data, setData] = useState(null);
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(false);
 
-//old code//////////////////////////////////////
-  const [refresh, setRefresh] = useState(false);
-
-  const handleTaskDone = async (_id) => {
-    try {
-      await fetch('http://localhost:5000/api/movetodone', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'CSRF-Token': csrfToken,
-        },
-        credentials: 'include',
-        body: JSON.stringify({_id})
-      });
-
-      setRefresh(prev => !prev);
-    } catch (err) {
-      console.log('Error changin task to done:', err);
+    async function finishTask(_id){
+      setLoading(true);
+      setError(null);
+      try {
+        await finishTask(_id);
+      } catch(err) {
+        //handle error
+      } finally {
+        setLoading(false);
+      }
     }
-  };
+
+}
