@@ -18,14 +18,14 @@ export async function getListRequest() {
         const response = await res.json();
         return response;
     } catch(err) {
-        //handle error
+        throw err;
     }
 }
 
 export async function finishTaskRequest(_id) {
     try {
         const res = await fetch('http://localhost:5000/api/movetodone', {
-            method:'POST',
+            method:'PATCH',
             headers: {
                 "Content-Type": "application/json",
                 //add csrf token later
@@ -41,7 +41,7 @@ export async function finishTaskRequest(_id) {
         const response = await res.json();
         return response;
     } catch(err) {
-        //handle error
+        throw err;
     }
     
 }
@@ -65,7 +65,7 @@ export async function deleteTaskRequest(_id) {
         const response = await res.json();
         return response;
     } catch(err) {
-        //handle error
+        throw err;
     }
 }
 
@@ -89,7 +89,7 @@ export async function updateListRequest(task) {
         const response = await res.json();
         return response;
     } catch(err) {
-        //handle error
+        throw err;
     }
 }
 
