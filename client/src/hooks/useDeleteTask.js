@@ -13,7 +13,7 @@ export function useDeleteTask(){
             await deleteTaskRequest(_id)
             return true;
         } catch(err) {
-            //handle error
+            setError(err);
         } finally {
             setLoading(false);
         }

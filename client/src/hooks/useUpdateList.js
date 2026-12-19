@@ -14,7 +14,7 @@ export function useUpdateList() {
             //maybe make status code later
             return true;
         } catch(err) {
-            //handle error
+            setError(err);
         } finally {
             setLoading(false);
         };
