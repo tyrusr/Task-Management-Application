@@ -1,12 +1,14 @@
 import { useGetList } from "../hooks/useGetList";
+import { useFinishTask } from "../hooks/useFinishTask";
 
 export default function TodoList({data, getList}) {
     const { error, loading } = useGetList();
+    const { error: finishError, loading: finishLoading, finishTask } = useFinishTask();
     
     const todoItem = data.filter(item => !item.done);
 
     async function onTaskDone(_id) {
-        //call the hook function to handle changing task from doing to done
+        await finishTask(_id);
         await getList();
     }
 
