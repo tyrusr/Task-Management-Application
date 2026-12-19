@@ -1,6 +1,6 @@
 //headers
 import { useState } from "react";
-import getListRequest from '../services/apiServices'
+import { getListRequest } from '../services/apiServices'
 
 //hook function
 export function useGetList(){
