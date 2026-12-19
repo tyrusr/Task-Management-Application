@@ -10,7 +10,7 @@ export function useFinishTask() {
       setLoading(true);
       setError(null);
       try {
-        await finishTask(_id);
+        await finishTaskRequest(_id);
       } catch(err) {
         setError(err);
       } finally {
