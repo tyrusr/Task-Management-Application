@@ -1,9 +1,6 @@
-require('dotenv').config();
-
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
-const csurf = require('csurf');
 const app = express();
 const todoRoutes = require('./routes/todoRoutes');
 
@@ -17,19 +14,12 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(cookieParser());
-const csrfProtection = csurf({ cookie: true });
-
-//sends cookie in json, that is bad, just use cred true in the fetch request
-app.get('/api/getCsrfToken', csrfProtection, (req, res) => {
-  res.json({ csrfToken: req.csrfToken() });
-});
-
 
 app.get('/', (req, res) => {
   res.send('Server is running');
 });
 
-app.use('/api', csrfProtection, todoRoutes);
+app.use('/api', todoRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
