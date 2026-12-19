@@ -2,7 +2,7 @@
 import { useState } from "react"
 import { finishTaskRequest } from "../services/apiServices";
 export function useFinishTask() {
-    const [data, setData] = useState(null);
+    //const [data, setData] = useState(null);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
 
@@ -18,4 +18,5 @@ export function useFinishTask() {
       }
     }
 
+    return{ error, loading, finishTask }
 }
