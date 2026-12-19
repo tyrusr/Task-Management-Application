@@ -17,7 +17,7 @@ export function useGetList(){
             const res = await getListRequest();
             setData(res);
         } catch(err) {
-            //handle error
+            setError(err);
         } finally {
             setLoading(false);
         }
