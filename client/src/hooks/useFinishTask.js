@@ -1,6 +1,6 @@
 //import headers
 import { useState } from "react"
-import { finishTask } from "../services/apiServices";
+import { finishTaskRequest } from "../services/apiServices";
 export function useFinishTask() {
     const [data, setData] = useState(null);
     const [error, setError] = useState(null);
