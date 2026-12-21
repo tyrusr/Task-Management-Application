@@ -1,6 +1,10 @@
 import mongoose = require("mongoose");
 
-export const todoSchema = new mongoose.Schema({
+interface Todo {
+    task: string;
+    done: boolean;
+}
+const todoSchema = new mongoose.Schema<Todo>({
     task: {
         type: String,
         required: true
@@ -11,4 +15,6 @@ export const todoSchema = new mongoose.Schema({
     }
 })
 
-const todoItem = mongoose.model('todoItem', todoSchema);
+const todoItem = mongoose.model<Todo>('todoItem', todoSchema);
+
+export default todoItem;
