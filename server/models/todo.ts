@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
+import mongoose = require("mongoose");
 
-const todoSchema = new mongoose.Schema({
+export const todoSchema = new mongoose.Schema({
     task: {
         type: String,
         required: true
@@ -12,5 +12,3 @@ const todoSchema = new mongoose.Schema({
 })
 
 const todoItem = mongoose.model('todoItem', todoSchema);
-
-module.exports = todoItem;
