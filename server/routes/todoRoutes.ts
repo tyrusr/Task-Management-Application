@@ -1,11 +1,7 @@
-const express = require('express');
-const validateTask = require('../utils/validateTask')
-const { getData, updateList, moveItem, deleteItem } = require('../controllers/todoControllers');
-const router = express.Router();
-//const csrf = require('csurf');
-
-//const csrfProtection = csrf({ cookie: true });
-
+import  { Router } from "express";
+import validateTask from '../utils/validateTask.js';
+import { getData, updateList, moveItem, deleteItem } from '../controllers/todoControllers.js' 
+const router = Router();
 
 router.get('/data', getData);
 
@@ -16,4 +12,4 @@ router.patch('/movetodone', moveItem);
 router.delete('/deletetask', deleteItem);
 
 
-module.exports = router;
+export default router;
