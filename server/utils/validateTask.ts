@@ -1,15 +1,19 @@
-const { body, validationResult } = require('express-validator');
+import { body, validationResult } from 'express-validator';
+import type { Request, Response, NextFunction } from "express";
 
 const validateTask = [
   body('task')
     .trim()
     .escape()
     .notEmpty().withMessage('Task cannot be empty'),
-  (req, res, next) => {
+  (req: Request, res: Response, next: NextFunction): void => {
     const errors = validationResult(req);
-    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+    if (!errors.isEmpty()){
+      res.status(400).json({ errors: errors.array() });
+      return;
+    } 
     next();
   }
 ];
 
-module.exports = validateTask;
+export default validateTask;
