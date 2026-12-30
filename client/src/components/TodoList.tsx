@@ -1,13 +1,24 @@
 import { useGetList } from "../hooks/useGetList";
 import { useFinishTask } from "../hooks/useFinishTask";
 
-export default function TodoList({data, getList}) {
+interface Item {
+    _id: string;
+    task: string;
+    done: boolean;
+}
+
+interface Props {
+    getList: () => Promise<void>;
+    data: Item[];
+}
+
+export default function TodoList({data, getList}: Props) {
     const { error, loading } = useGetList();
     const { error: finishError, loading: finishLoading, finishTask } = useFinishTask();
     
     const todoItem = data.filter(item => !item.done);
 
-    async function onTaskDone(_id) {
+    async function onTaskDone(_id: string) {
         await finishTask(_id);
         await getList();
     }
