@@ -1,11 +1,17 @@
 //import headers
 
-export async function getListRequest() {
+interface TodoItem {
+    _id: string,
+    task: string,
+    done: boolean,
+}
+
+export async function getListRequest(): Promise<TodoItem[]> {
     try {
         const res = await fetch('http://localhost:5000/api/data', {
             method:"GET",
             headers: {
-                "Content-Type": "Application/Json",
+                "Content-Type": "application/json",
                 //csrf token later
             },
             credentials: 'include',
@@ -15,7 +21,7 @@ export async function getListRequest() {
             throw new Error ("Something went wrong");
         };
 
-        const response = await res.json();
+        const response = (await res.json()) as TodoItem[];
         return response;
     } catch(err) {
         throw err;
