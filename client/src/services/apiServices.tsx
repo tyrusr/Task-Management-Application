@@ -79,7 +79,10 @@ export async function deleteTaskRequest(_id: string): Promise<ConfirmRes> {
     }
 }
 
-export async function updateListRequest(task) {
+interface Task {
+    task: string;
+}
+export async function updateListRequest(task: Task): Promise<Task> {
     try {
         const res = await fetch('http://localhost:5000/api/updateList', {
             method: 'POST',
@@ -96,7 +99,7 @@ export async function updateListRequest(task) {
             throw new Error("Something went wrong");
         }
 
-        const response = await res.json();
+        const response = (await res.json()) as Task;
         return response;
     } catch(err) {
         throw err;
