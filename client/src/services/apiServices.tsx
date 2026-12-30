@@ -28,7 +28,7 @@ export async function getListRequest(): Promise<TodoItem[]> {
     }
 }
 
-export async function finishTaskRequest(_id) {
+export async function finishTaskRequest(_id: string): Promise<void> {
     try {
         const res = await fetch('http://localhost:5000/api/movetodone', {
             method:'PATCH',
@@ -44,12 +44,9 @@ export async function finishTaskRequest(_id) {
             throw new Error("Something went wrong");
         }
 
-        const response = await res.json();
-        return response;
     } catch(err) {
         throw err;
-    }
-    
+    } 
 }
 
 export async function deleteTaskRequest(_id) {
