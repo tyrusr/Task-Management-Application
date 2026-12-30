@@ -1,24 +1,28 @@
 import { useState } from "react";
 import { updateListRequest } from "../services/apiServices";
 
-export function useUpdateList() {
-    const [data, setData] = useState(null);
-    const [error, setError] = useState(null);
-    const [loading, setLoading] = useState(false);
+interface Task {
+    task: string;
+}
 
-    async function updateList({task}) {
+export function useUpdateList() {
+    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState<boolean>(false);
+
+    async function updateList(task: Task): Promise<boolean> {
         setLoading(true);
         setError(null);
         try {
             await updateListRequest(task);
-            //maybe make status code later
             return true;
         } catch(err) {
-            setError(err);
+            const errorMessage = err instanceof Error ? err.message : "Something went wrong";
+            setError(errorMessage);
+            return false;
         } finally {
             setLoading(false);
         };
     };
 
-    return { data, error, loading, updateList }
+    return { error, loading, updateList }
 };
