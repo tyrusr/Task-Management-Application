@@ -1,20 +1,28 @@
 import { useUpdateList } from "../hooks/useUpdateList";
 
-export default function UpdateForm({getList}){
+interface Task {
+    task: string;
+}
+
+interface Prop {
+    getList: () => Promise<void>;
+}
+
+export default function UpdateForm({getList}: Prop){
     const { updateList } = useUpdateList();
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         const form = e.currentTarget;
         const data = new FormData(form);
-        const cleanTask = String(data.get("task") ?? "").trim();
+        const cleanTask: Task = {task: String(data.get("task") ?? "").trim()};
 
         if (!cleanTask) {
             alert("Invalid input!");
             return;
         }
-       const update = await updateList({task: cleanTask});
+       const update = await updateList(cleanTask);
  
         if (update) {
             form.reset();
