@@ -1,11 +1,14 @@
 //import headers
 
 interface TodoItem {
-    _id: string,
-    task: string,
-    done: boolean,
+    _id: string;
+    task: string;
+    done: boolean;
 }
 
+interface ConfirmRes {
+    success: boolean;
+}
 export async function getListRequest(): Promise<TodoItem[]> {
     try {
         const res = await fetch('http://localhost:5000/api/data', {
@@ -28,7 +31,7 @@ export async function getListRequest(): Promise<TodoItem[]> {
     }
 }
 
-export async function finishTaskRequest(_id: string): Promise<void> {
+export async function finishTaskRequest(_id: string): Promise<ConfirmRes> {
     try {
         const res = await fetch('http://localhost:5000/api/movetodone', {
             method:'PATCH',
@@ -44,12 +47,15 @@ export async function finishTaskRequest(_id: string): Promise<void> {
             throw new Error("Something went wrong");
         }
 
+        const response = (await res.json()) as ConfirmRes;
+        return response;
+
     } catch(err) {
         throw err;
     } 
 }
 
-export async function deleteTaskRequest(_id) {
+export async function deleteTaskRequest(_id: string): Promise<ConfirmRes> {
     try {
         const res = await fetch('http://localhost:5000/api/deletetask', {
             method:"DELETE",
@@ -65,8 +71,9 @@ export async function deleteTaskRequest(_id) {
             throw new Error("Something went wrong");
         }
 
-        const response = await res.json();
+        const response = (await res.json()) as ConfirmRes;
         return response;
+        
     } catch(err) {
         throw err;
     }
