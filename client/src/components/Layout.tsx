@@ -4,7 +4,11 @@ import Done from "./Done.js";
 import { useGetList } from "../hooks/useGetList.js";
 import { useEffect } from "react";
 
-
+interface Item {
+    _id: string;
+    task: string;
+    done: boolean;
+}
 
 export default function Layout(){
     const { data, getList } = useGetList();

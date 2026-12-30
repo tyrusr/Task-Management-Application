@@ -9,12 +9,16 @@ interface Item {
 
 interface Props {
     getList: () => Promise<void>;
-    data: Item[];
+    data: Item[] | null;
 }
 
 export default function TodoList({data, getList}: Props) {
     const { error, loading } = useGetList();
     const { error: finishError, loading: finishLoading, finishTask } = useFinishTask();
+    
+    if (!data) {
+        return null; 
+    }
     
     const todoItem = data.filter(item => !item.done);
 

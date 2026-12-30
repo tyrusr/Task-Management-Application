@@ -8,7 +8,7 @@ interface Item {
 }
 interface Props {
     getList: () => Promise<void>;
-    data: Item[];
+    data: Item[] | null;
 }
 export default function Done({data, getList}: Props) {
     const { error, loading } = useGetList();
@@ -19,6 +19,10 @@ export default function Done({data, getList}: Props) {
         await getList();
     }
 
+    if (!data) {
+        return null; 
+    }
+    
     const doneItem = data.filter(item => item.done);
 
     return(
