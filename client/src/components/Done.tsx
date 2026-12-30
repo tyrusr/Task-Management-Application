@@ -1,11 +1,20 @@
 import { useGetList } from "../hooks/useGetList";
 import { useDeleteTask } from "../hooks/useDeleteTask";
 
-export default function Done({data, getList}) {
+interface Item {
+    _id: string;
+    task: string;
+    done: boolean;
+}
+interface Props {
+    getList: () => Promise<void>;
+    data: Item[];
+}
+export default function Done({data, getList}: Props) {
     const { error, loading } = useGetList();
     const {error: delError, loading: delLoading, deleteTask} = useDeleteTask();
 
-    async function onDelete(_id) {
+    async function onDelete(_id: string) {
         await deleteTask(_id);
         await getList();
     }
