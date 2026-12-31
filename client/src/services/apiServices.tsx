@@ -98,7 +98,7 @@ export async function updateListRequest(task: Task): Promise<Task> {
             },
             credentials:'include',
 
-            body: JSON.stringify({task}),
+            body: JSON.stringify(task),
         });
 
         if (!res.ok) {

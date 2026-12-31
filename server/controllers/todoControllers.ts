@@ -24,8 +24,9 @@ interface Task {
 
 export const updateList = async (req: Request< Record<string, never>, {}, Task>, res: Response): Promise<void> => {
     try {
-        const { task } = req.body; // Deconstructor to ensure integrity of the data from the user
-        
+        const { task } = req.body; 
+        console.log(task);
+        console.log("task")
         const newitem = new todoItem({
             task: task,
         })

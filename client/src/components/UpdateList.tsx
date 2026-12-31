@@ -22,7 +22,8 @@ export default function UpdateForm({getList}: Prop){
             alert("Invalid input!");
             return;
         }
-       const update = await updateList(cleanTask);
+
+        const update = await updateList(cleanTask);
  
         if (update) {
             form.reset();

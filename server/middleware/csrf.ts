@@ -1,22 +1,41 @@
 import { doubleCsrf } from 'csrf-csrf';
-import type { Request } from 'express';
+import type { Request, Response, NextFunction } from 'express';
 
-const {
-    generateCsrfToken,
-    doubleCsrfProtection,
-} = doubleCsrf({
-    getSecret: () => process.env.CSRF_SECRET!,
-    getSessionIdentifier: (req: Request) => req.ip ?? "anonymous",
+type CsrfBundle = ReturnType<typeof doubleCsrf>;
 
-    cookieName: process.env.NODE_ENV === 'production'
-        ? '__Host-psifi.x-csrf-token'
-        : 'psifi.x-csrf-token',
+let csrfBundle: CsrfBundle | null = null;
 
-    cookieOptions: {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-    },
-});
+function initCsrf(): CsrfBundle {
+    const secret = process.env.CSRF_SECRET;
+    if (!secret) {
+        throw new Error('CSRF_SECRET is undefined when initializing csrf-csrf');
+    }
 
-export { generateCsrfToken, doubleCsrfProtection };
+    const isProd = process.env.NODE_ENV === 'production';
+
+    return doubleCsrf({
+        getSecret: () => secret,
+        getSessionIdentifier: (req: Request) => req.ip ?? 'anonymous',
+        cookieName: isProd ? '__Host-psifi.x-csrf-token' : 'psifi.x-csrf-token',
+        cookieOptions: {
+            httpOnly: true,
+            secure: isProd,
+            sameSite: isProd ? 'strict' : 'lax',
+        },
+    });
+}
+
+function getCsrf(): CsrfBundle {
+    if (!csrfBundle) {
+        csrfBundle = initCsrf();
+    }
+    return csrfBundle;
+}
+
+export function generateCsrfToken(req: Request, res: Response) {
+    return getCsrf().generateCsrfToken(req, res);
+}
+
+export function doubleCsrfProtection(req: Request, res: Response, next: NextFunction) {
+    return getCsrf().doubleCsrfProtection(req, res, next);
+}

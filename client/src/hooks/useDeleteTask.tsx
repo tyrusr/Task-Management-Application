@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { deleteTaskRequest } from '../services/apiServices.js';
+import { deleteTaskRequest } from '../services/apiServices';
 
 
 export function useDeleteTask(){

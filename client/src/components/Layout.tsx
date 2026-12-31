@@ -1,7 +1,7 @@
-import UpdateForm from "./UpdateList.js";
-import TodoList from "./TodoList.js";
-import Done from "./Done.js";
-import { useGetList } from "../hooks/useGetList.js";
+import UpdateForm from "./UpdateList";
+import TodoList from "./TodoList";
+import Done from "./Done";
+import { useGetList } from "../hooks/useGetList";
 import { useEffect } from "react";
 
 export default function Layout(){
