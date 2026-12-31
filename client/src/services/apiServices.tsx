@@ -11,11 +11,11 @@ interface ConfirmRes {
 }
 export async function getListRequest(): Promise<TodoItem[]> {
     try {
+
         const res = await fetch('http://localhost:5000/api/data', {
             method:"GET",
             headers: {
                 "Content-Type": "application/json",
-                //csrf token later
             },
             credentials: 'include',
         });
@@ -32,12 +32,14 @@ export async function getListRequest(): Promise<TodoItem[]> {
 }
 
 export async function finishTaskRequest(_id: string): Promise<ConfirmRes> {
+    const { csrfToken } = await getCSRFToken();
+
     try {
         const res = await fetch('http://localhost:5000/api/movetodone', {
             method:'PATCH',
             headers: {
                 "Content-Type": "application/json",
-                //add csrf token later
+                "x-csrf-token": csrfToken,
             },
             credentials: 'include',
             body: JSON.stringify({_id})
@@ -56,12 +58,14 @@ export async function finishTaskRequest(_id: string): Promise<ConfirmRes> {
 }
 
 export async function deleteTaskRequest(_id: string): Promise<ConfirmRes> {
+    const { csrfToken } = await getCSRFToken();
+    
     try {
         const res = await fetch('http://localhost:5000/api/deletetask', {
             method:"DELETE",
             headers:{
                 "Content-Type":"application/json",
-                //csrf token
+                "x-csrf-token": csrfToken,
             },
             credentials:'include',
             body: JSON.stringify({_id}),
@@ -83,12 +87,14 @@ interface Task {
     task: string;
 }
 export async function updateListRequest(task: Task): Promise<Task> {
+    const { csrfToken } = await getCSRFToken();
+    
     try {
         const res = await fetch('http://localhost:5000/api/updateList', {
             method: 'POST',
             headers:{
                 'Content-Type': 'application/json',
-                //csrf token
+                "x-csrf-token": csrfToken,
             },
             credentials:'include',
 
@@ -106,3 +112,21 @@ export async function updateListRequest(task: Task): Promise<Task> {
     }
 }
 
+export async function getCSRFToken() {
+
+    const res = await fetch('http://localhost:5000/api/csrf-token', {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: 'include'
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.error || data.message || "Get CSRF token failed");
+    }
+
+    return data;
+}

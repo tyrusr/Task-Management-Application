@@ -1,10 +1,13 @@
 //import React, { useEffect, useState} from 'react';
 import './App.css';
 import Layout from './components/Layout';
+import { useCSRFToken } from './hooks/useCSRFToken.js';
+
 //import Layout from './components/Layout';
 //import { getCookie } from './utils/cookies';
 
 function App() {
+  useCSRFToken();
   //const csrfToken = getCookie('XSRF-TOKEN');
   //const [csrfToken, setCsrfToken] = useState('');
   //const [items, setData] = useState([]);

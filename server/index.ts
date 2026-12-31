@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import cors from 'cors';
 import cookieParser from "cookie-parser";
 import todoRoutes from './routes/todoRoutes.js';
+import security from './routes/security.js'
 import connectDB from './config/db.js';
 
 const app = express();
@@ -23,6 +24,7 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 app.use('/api', todoRoutes);
+app.use('/api', security);
 
 app.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);

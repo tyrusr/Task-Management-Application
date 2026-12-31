@@ -1,0 +1,21 @@
+import { useEffect } from "react";
+import { getCSRFToken } from "../services/apiServices";
+
+export function useCSRFToken() {
+
+    useEffect(() => {
+        const fetchToken = async () => {
+            try {
+                const data = await getCSRFToken();
+                if (data?.message) {
+                    console.log(data.message);
+                }
+            } catch (err) {
+                console.error("Error fetching CSRF token:", err);
+            }
+            
+        };
+
+        fetchToken();
+    }, []);
+}
